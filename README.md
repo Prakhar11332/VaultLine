@@ -1,5 +1,8 @@
+
 <p align="center">
-  <img src="./AI%20Troops%20Neon%20Logo%20Reveal%281%29.gif" width="100%" alt="AI Troops Animated Logo"/>
+  <img src="./AI%20Troops%20Neon%20Logo%20Reveal.gif"
+       width="100%"
+       alt="AI Troops Animated Banner"/>
 </p>
 
 <h1 align="center">VaultLine</h1>
