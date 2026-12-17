@@ -1,4 +1,6 @@
-
+<p align="center">
+  <img src="ai-troops-banner.gif" width="100%" alt="AI Troops">
+</p>
 
 <h1 align="center">VaultLine</h1>
 
