@@ -5,9 +5,13 @@
 
 
 <!-- Title & Typing Subtitle -->
-<div align="center">
-  <h1>VaultLine</h1>
+<p align="center">
+  <a href="https://git.io/typing-svg">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=48&duration=2500&pause=1000&color=00F5D4&center=true&vCenter=true&width=600&height=70&lines=VaultLine" alt="VaultLine" />
+  </a>
+</p>
 
+<div align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3000&pause=100000&color=C084FC&center=true&vCenter=true&width=900&height=50&lines=A+runtime+firewall+for+AI+agents.;Blocks+hidden+prompt+injections+and+risky+tool+calls.;Built+for+developers+and+security-focused+teams." alt="Typing SVG" />
 </div>
 
