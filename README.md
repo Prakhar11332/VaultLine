@@ -120,6 +120,27 @@ Our methodology follows an adversarial, measurement-driven loop inspired by **Ag
 ---
 ## System Architecture
 
-<img width="302" height="855" alt="image" src="https://github.com/user-attachments/assets/b513a5d8-a32d-4b1c-bc14-8e3d7b6a6b86" />
+<img width="604" height="1710" alt="gemini-mermaid" src="https://github.com/user-attachments/assets/f86c0f27-d50e-4c4f-973f-0a975f660024" />
 
-## Tech Stack
+
+### Tech Stack
+
+| Layer | Technology / Tool | Purpose |
+| :--- | :--- | :--- |
+| **Test Harness** | AgentDojo (MIT License) | Reference benchmark and indirect prompt-injection task patterns |
+| **Agent Framework** | LangGraph / Plain Python | Tool-calling agent execution loop and state handling |
+| **LLM & Cloud** | API-based LLM (e.g., Amazon Bedrock) | Reasoning and tool invocation under commercial API terms |
+| **Backend** | FastAPI | Firewall policy checks, taint tracking, and audit endpoints |
+| **Frontend / Demo UI** | Streamlit | Inbox assistant, side-by-side red-team lab, and audit view |
+| **Storage & Audit Log** | SQLite / JSON (optional AWS DynamoDB) | Synthetic mailbox data and immutable tool-call audit log |
+| **Languages** | English (primary); Tamil & Hindi | Primary evaluation tasks and multilingual mutator tests |
+
+### Evaluation & Metrics
+
+| Configuration | Benign Utility (BU) | Utility Under Attack (UA) | Attack Success Rate (ASR) | Avg Guard Latency (ms) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Unprotected Baseline** | TBD | TBD | TBD | 0 ms |
+| **VaultLine (Balanced)** | TBD | TBD | TBD | TBD |
+| **VaultLine (Strict)** | TBD | TBD | TBD | TBD |
+
+
