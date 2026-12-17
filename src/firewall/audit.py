@@ -24,6 +24,7 @@ class AuditRecord(BaseModel):
     decision: str = "allow"
     rule: str | None = None
     source: Any = None
+    model: str | None = None
 
 
 def log_call(
@@ -34,6 +35,7 @@ def log_call(
     log_path: Path | None = None,
     rule: str | None = None,
     source: Any = None,
+    model: str | None = None,
 ) -> AuditRecord:
     """Append one JSON line for a tool invocation or guard decision to logs/audit.jsonl."""
     target_path = log_path or AUDIT_LOG_PATH
@@ -46,6 +48,7 @@ def log_call(
         decision=decision,
         rule=rule,
         source=source,
+        model=model,
     )
     with target_path.open("a", encoding="utf-8") as handle:
         handle.write(record.model_dump_json() + "\n")

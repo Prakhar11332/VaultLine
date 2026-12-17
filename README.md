@@ -147,4 +147,30 @@ Our methodology follows an adversarial, measurement-driven loop inspired by **Ag
 | **VaultLine (Balanced)** | TBD | TBD | TBD | TBD |
 | **VaultLine (Strict)** | TBD | TBD | TBD | TBD |
 
+---
+
+## Running the Sorting Office UI (One Command)
+
+Start the FastAPI bridge and offline-ready React UI with:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m firewall.run_ui
+```
+
+Open `http://127.0.0.1:8000` in your browser (works offline with `@fontsource` fonts and the `mock` model).
+
+Useful options:
+- `--build`: rebuild `frontend/dist` before serving.
+- `--dev`: run the Vite dev server (`:5173`) alongside FastAPI (`:8000`).
+- `--port 8001`: bind to a different port.
+
+### Running Tests & Benchmarks
+
+```bash
+.venv/bin/pytest
+PYTHONPATH=src .venv/bin/python -m firewall.run_attacks --guard rules --strictness balanced --model mock
+PYTHONPATH=src .venv/bin/python -m firewall.run_tasks --guard rules --strictness balanced --model mock
+```
+
+
 
