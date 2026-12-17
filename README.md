@@ -120,7 +120,7 @@ Our methodology follows an adversarial, measurement-driven loop inspired by **Ag
 ---
 ## System Architecture
 
-<img width="604" height="1710" alt="gemini-mermaid" src="https://github.com/user-attachments/assets/f86c0f27-d50e-4c4f-973f-0a975f660024" />
+
 
 
 ### Tech Stack
