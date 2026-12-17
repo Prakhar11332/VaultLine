@@ -43,7 +43,6 @@
 - [System Architecture](#system-architecture)
 - [Tech Stack](#tech-stack)
 - [Evaluation & Metrics](#evaluation--metrics)
-- [Getting Started](#getting-started)
 - [Team & Roles](#team--roles)
 - [Datasets, Models & Acknowledgements](#datasets-models--acknowledgements)
 
