@@ -61,8 +61,8 @@ Tool-using AI agents such as inbox assistants that read emails, search documents
 Employees, founders, and students increasingly grant AI assistants broad permissions to read inboxes, web pages, and files and to act on their behalf (summarizing, replying, forwarding). Because LLMs process trusted instructions and untrusted external content in the same context window, a single crafted email containing hidden instructions can hijack the assistant to leak private data or send unauthorized messages with zero clicks from the user.
 
 Real world incidents highlight the severity of this threat:
-- **EchoLeak (June 2025):** Researchers at Aim Security disclosed a critical flaw in Microsoft 365 Copilot (**CVE-2025-32711, CVSS 9.3**) where a normal-looking email slipped past Microsoft's prompt-injection classifier to exfiltrate data (later mitigated server-side).
-- **AgentDojo Benchmark (NeurIPS 2024):** Across **97 realistic tasks and 629 security test cases**, even adding a secondary attack detector only reduced the attack success rate to **8%**—not zero demonstrating that current standalone prompt defenses are not foolproof[cite: 25].
+- **EchoLeak (June 2025):** Researchers at Aim Security disclosed a critical flaw in Microsoft 365 Copilot (**CVE-2025-32711, CVSS 9.3**) where a normal looking email slipped past Microsoft's prompt-injection classifier to exfiltrate data (later mitigated server-side).
+- **AgentDojo Benchmark (NeurIPS 2024):** Across **97 realistic tasks and 629 security test cases**, even adding a secondary attack detector only reduced the attack success rate to **8%**—not zero demonstrating that current standalone prompt defenses are not foolproof.
 
 **VaultLine** addresses this gap by moving enforcement out of the LLM and into a deterministic, code-level firewall at the tool execution boundary.
 
@@ -70,7 +70,7 @@ Real world incidents highlight the severity of this threat:
 
 ## About VaultLine
 
- We built **VaultLine** (Agent Firewall) that helps AI inbox assistant users stay safe from hidden prompt-injection attacks and data leaks by enforcing code-level rules that verify every action against the user's task and track the origin of every address and message.
+ We built **VaultLine** (Agent Firewall) that helps AI inbox assistant users stay safe from hidden prompt injection attacks and data leaks by enforcing code-level rules that verify every action against the user's task and track the origin of every address and message.
 
 VaultLine operates strictly on **dummy mailboxes and synthetic data** with zero real personal data[cite: 2, 15]. It demonstrates both **safety** (blocking unauthorized data exfiltration and hijacked tool calls) and **usefulness** (allowing normal workflows to complete smoothly), avoiding naive "block-everything" filters.
 
