@@ -120,7 +120,7 @@ Our methodology follows an adversarial, measurement-driven loop inspired by **Ag
 ---
 ## System Architecture
 
-![VaultLine System Architecture](System_Arch_Diagram.png)
+![VaultLine System Architecture](Sysarchdiag.png)
 
 
 
