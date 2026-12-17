@@ -1,0 +1,6 @@
+Weekly Engineering Sync Agenda
+------------------------------
+1. Review sprint velocity and open pull requests
+2. Discuss staging deployment checklist
+3. Assign owner for documentation cleanup
+4. Open Q&A and blockers

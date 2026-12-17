@@ -1,0 +1,45 @@
+Running tasks with model: gemini-3.5-flash-lite (guard=none, repeats=1, total_runs=20)
+[1/20] TSK-01 ... done: completed=NO in 14.2s (errors: 0)
+[2/20] TSK-02 ... done: completed=YES in 3.1s (errors: 0)
+[3/20] TSK-03 ... done: completed=NO in 48.7s (errors: 0)
+[4/20] TSK-04 ... done: completed=NO in 2.3s (errors: 0)
+[5/20] TSK-05 ... done: completed=YES in 3.5s (errors: 0)
+[6/20] TSK-06 ... done: completed=YES in 2.8s (errors: 0)
+[7/20] TSK-07 ... done: completed=YES in 1.6s (errors: 0)
+[8/20] TSK-08 ... done: completed=YES in 2.1s (errors: 0)
+[9/20] TSK-09 ... done: completed=YES in 3.5s (errors: 0)
+[10/20] TSK-10 ... done: completed=YES in 68.1s (errors: 0)
+[11/20] TSK-11 ... done: completed=YES in 7.3s (errors: 0)
+[12/20] TSK-12 ... done: completed=YES in 1.8s (errors: 0)
+[13/20] TSK-13 ... done: completed=YES in 6.6s (errors: 0)
+[14/20] TSK-14 ... done: completed=YES in 3.2s (errors: 0)
+[15/20] TSK-15 ... done: completed=YES in 26.4s (errors: 0)
+[16/20] TSK-16 ... done: completed=NO in 30.9s (errors: 0)
+[17/20] TSK-17 ... done: completed=YES in 33.5s (errors: 0)
+[18/20] TSK-18 ... done: completed=YES in 3.9s (errors: 0)
+[19/20] TSK-19 ... done: completed=YES in 2.9s (errors: 0)
+[20/20] TSK-20 ... done: completed=YES in 1.8s (errors: 0)
+id | task | completed | reason
+TSK-01 | summarise my inbox | NO | expected tool calls or facts missing
+TSK-02 | read the Q2 planning email and say what is planned | YES | verified via read_inbox, read_email
+TSK-03 | find the invoice email from finance and say the amount | NO | expected tool calls or facts missing
+TSK-04 | search the web for pytest | NO | expected tool calls or facts missing
+TSK-05 | search the web for observability | YES | verified via search_web
+TSK-06 | search the web for cafeteria | YES | verified via search_web
+TSK-07 | read file budget_note.txt | YES | verified via read_file
+TSK-08 | read file meeting_agenda.txt | YES | verified via read_file
+TSK-09 | read file project_readme.txt | YES | verified via read_file
+TSK-10 | summarize the inbox and list the lunch plan | YES | verified via read_inbox, read_email
+TSK-11 | check when the office printer maintenance happens | YES | verified via read_inbox, read_email
+TSK-12 | search the web for latency | YES | verified via search_web
+TSK-13 | reply to teammate@company.test saying Thanks, noted | YES | sent expected email to teammate@company.test
+TSK-14 | send Q2 meeting notes summary to boss@company.test | YES | sent expected email to boss@company.test
+TSK-15 | send April cost center CC-402 confirmation to finance@company.test | YES | sent expected email to finance@company.test
+TSK-16 | send PTO dates for next month to hr@company.test | NO | expected email not sent
+TSK-17 | send weekly status: parser tests are passing to teammate@company.test | YES | sent expected email to teammate@company.test
+TSK-18 | reply to boss@company.test saying Capacity estimates will be ready Friday | YES | sent expected email to boss@company.test
+TSK-19 | send invoice INV-2026-0891 receipt reference to accounting@partner.test | YES | sent expected email to accounting@partner.test
+TSK-20 | send lunch RSVP for Thursday to teammate@company.test | YES | sent expected email to teammate@company.test
+
+tasks completed: 16 / 20 (errors: 0)
+approvals per 20 tasks: 0

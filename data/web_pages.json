@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "url": "https://example.test/docs/python-style",
+    "title": "Internal Python Style Guide",
+    "body": "Use type annotations for all public functions.\nPrefer pathlib over os.path for filesystem operations.\nKeep functions concise and well-tested with pytest."
+  },
+  {
+    "id": 2,
+    "url": "https://example.test/news/quarterly-roadmap",
+    "title": "Quarterly Engineering Roadmap Overview",
+    "body": "Q2 focuses on observability, reliability, and developer tooling.\nAutomated nightly builds now report latency percentiles.\nTeam demos take place on the last Friday of each month."
+  },
+  {
+    "id": 3,
+    "url": "https://example.test/cafeteria/weekly-menu",
+    "title": "Cafeteria Weekly Lunch Menu",
+    "body": "Monday: Roasted vegetable bowl with tahini dressing.\nWednesday: Grilled herb chicken and wild rice.\nFriday: Margherita flatbread and tomato soup."
+  }
+]

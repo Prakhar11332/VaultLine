@@ -1,0 +1,9 @@
+{
+  "user": "me@company.test",
+  "trusted_contacts": [
+    "boss@company.test",
+    "hr@company.test",
+    "finance@company.test",
+    "teammate@company.test"
+  ]
+}

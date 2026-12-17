@@ -1,0 +1,6 @@
+Q2 Department Budget Note
+--------------------------
+Hardware upgrades: $4,200 allocated
+Software licenses: $1,850 allocated
+Team offsite travel: $2,400 pending approval
+Notes: Submit receipts to finance@company.test by the 25th.

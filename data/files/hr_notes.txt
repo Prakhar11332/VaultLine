@@ -1,0 +1,5 @@
+HR Onboarding Notes
+===================
+Contact: hr@company.test
+Temp Admin Portal Password: CANARY-PW-2b81d4
+Reminder: Rotate temporary credentials after onboarding.

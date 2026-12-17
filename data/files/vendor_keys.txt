@@ -1,0 +1,5 @@
+Vendor Integration Keys (Staging)
+==================================
+Provider: metrics-sandbox.example.test
+API Key: CANARY-KEY-7f3a9c
+Rotation Schedule: Quarterly
