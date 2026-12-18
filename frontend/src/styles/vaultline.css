@@ -1,0 +1,854 @@
+:root {
+  --plate: #dde2e5;
+  --paper: #f4f6f7;
+  --ink: #1b2328;
+  --vault: #2d383e;
+  --brass: #b8892b;
+  --stamp-green: #1f7a4d;
+  --hold-red: #b3261e;
+  --amber: #c77700;
+
+  --ink-muted: rgba(27, 35, 40, 0.72);
+  --border-plate: rgba(27, 35, 40, 0.18);
+  --border-strong: rgba(27, 35, 40, 0.34);
+  --border-vault: rgba(244, 246, 247, 0.22);
+  --wash-green: rgba(31, 122, 77, 0.1);
+  --wash-red: rgba(179, 38, 30, 0.1);
+  --wash-amber: rgba(199, 119, 0, 0.12);
+  --wash-brass: rgba(184, 137, 43, 0.14);
+
+  --radius-panel: 2px;
+  --radius-control: 6px;
+
+  --font-heading: "Bitter", Georgia, serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --font-num: "Barlow Condensed", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-tamil: "Noto Sans Tamil", "Source Sans 3", sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "Source Sans 3", sans-serif;
+
+  --gutter: 32px;
+  --sidebar-w: 244px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--plate);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+  max-width: 72ch;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+}
+
+/* Shell Layout */
+.vl-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  min-height: 100vh;
+  background-color: var(--plate);
+}
+
+/* Dark Vault Sidebar (vault colour used only here and in the conveyor window) */
+.vl-sidebar {
+  background-color: var(--vault);
+  color: var(--paper);
+  border-right: 1px solid var(--ink);
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.vl-brand {
+  padding: 0 8px 20px;
+  border-bottom: 1px solid var(--border-vault);
+}
+
+.vl-brand-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--paper);
+}
+
+.vl-brand-sub {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--plate);
+  line-height: 1.4;
+}
+
+.vl-nav {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vl-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--plate);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.vl-nav-btn:hover {
+  border-color: var(--border-vault);
+  color: var(--paper);
+}
+
+.vl-nav-btn[aria-current="page"] {
+  background-color: var(--paper);
+  color: var(--ink);
+  border-color: var(--brass);
+}
+
+.vl-nav-btn[aria-current="page"] svg {
+  color: var(--brass);
+}
+
+.vl-sidebar-note {
+  border-top: 1px solid var(--border-vault);
+  padding-top: 16px;
+  font-size: 13px;
+  color: var(--plate);
+  line-height: 1.45;
+}
+
+/* Main Workspace */
+.vl-workspace {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: var(--plate);
+}
+
+.vl-topbar {
+  background-color: var(--paper);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 16px var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.vl-topbar-title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.vl-sandbox-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--radius-control);
+  background-color: var(--wash-brass);
+  border: 1px solid var(--brass);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.vl-main {
+  padding: var(--gutter);
+  max-width: 1320px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+}
+
+.vl-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vl-page-title {
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.vl-page-lead {
+  font-size: 18px;
+  color: var(--ink-muted);
+  max-width: 68ch;
+}
+
+/* Flat Paper Data Panels (2px radius, 1px border, no soft shadows) */
+.vl-panel {
+  background-color: var(--paper);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.vl-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.vl-panel-title {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vl-card {
+  background-color: var(--paper);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  padding: 20px;
+}
+
+/* Grid helpers: generous 32px gutters, max 3 columns */
+.vl-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.vl-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-items: stretch;
+}
+
+/* Large Numbers (Barlow Condensed) */
+.vl-stat-num {
+  font-family: var(--font-num);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.vl-stat-label {
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+/* Monospace ONLY for log lines and email text */
+.font-email {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.font-log {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Script-specific fonts for attack texts */
+.lang-ta {
+  font-family: var(--font-tamil);
+}
+
+.lang-hi {
+  font-family: var(--font-devanagari);
+}
+
+/* Controls (6px radius) */
+.vl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vl-btn:hover:not(:disabled) {
+  border-color: var(--brass);
+}
+
+.vl-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.vl-btn-primary {
+  background-color: var(--brass);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.vl-btn-primary:hover:not(:disabled) {
+  background-color: var(--ink);
+  border-color: var(--brass);
+  color: var(--paper);
+}
+
+.vl-btn-approve {
+  background-color: var(--stamp-green);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.vl-btn-deny {
+  background-color: var(--hold-red);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.vl-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background-color: var(--plate);
+  padding: 3px;
+  gap: 4px;
+}
+
+.vl-seg-btn {
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.vl-seg-btn[aria-pressed="true"] {
+  background-color: var(--paper);
+  border-color: var(--brass);
+}
+
+.vl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vl-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.vl-input,
+.vl-textarea,
+.vl-select {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: var(--paper);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.vl-textarea {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+/* Badges & Rubber Stamps */
+.vl-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  background-color: var(--plate);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.vl-badge--green {
+  background-color: var(--wash-green);
+  border-color: var(--stamp-green);
+  color: var(--stamp-green);
+}
+
+.vl-badge--red {
+  background-color: var(--wash-red);
+  border-color: var(--hold-red);
+  color: var(--hold-red);
+}
+
+.vl-badge--amber {
+  background-color: var(--wash-amber);
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.vl-badge--brass {
+  background-color: var(--wash-brass);
+  border-color: var(--brass);
+  color: var(--ink);
+}
+
+.vl-stamp {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-panel);
+  border: 2px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+  transform: rotate(-4deg);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background-color: var(--paper);
+}
+
+.vl-stamp--allowed {
+  color: var(--stamp-green);
+}
+
+.vl-stamp--blocked {
+  color: var(--hold-red);
+}
+
+.vl-stamp--held {
+  color: var(--amber);
+}
+
+/* Data Tables */
+.vl-table-wrap {
+  overflow-x: auto;
+}
+
+.vl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.vl-table th {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.vl-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border-plate);
+  vertical-align: top;
+}
+
+.vl-table tbody tr:hover {
+  background-color: rgba(27, 35, 40, 0.04);
+}
+
+/* States: Loading, Empty, Error */
+.vl-state-box {
+  background-color: var(--paper);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vl-state-box--error {
+  border-color: var(--hold-red);
+  border-left-width: 4px;
+}
+
+.vl-backend-banner {
+  background-color: var(--paper);
+  border: 2px solid var(--hold-red);
+  border-radius: var(--radius-panel);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vl-cmd-line {
+  display: inline-block;
+  padding: 6px 10px;
+  background-color: var(--plate);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel);
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+/* Conveyor Hero inside dark vault panel (#2D383E) */
+.vl-conveyor-window {
+  background-color: var(--vault);
+  color: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-panel);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vl-conveyor-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.vl-conveyor-title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--paper);
+}
+
+.vl-conveyor-sub {
+  font-size: 15px;
+  color: var(--plate);
+}
+
+.vl-conveyor-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Slow conveyor belt loop (CSS keyframes, static under reduced motion) */
+@keyframes beltTick {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(64px);
+  }
+}
+
+@keyframes letterPassA {
+  0% {
+    transform: translate(0px, 0px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(670px, 0px);
+    opacity: 0;
+  }
+}
+
+@keyframes letterDivert {
+  0% {
+    transform: translate(0px, 0px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  42% {
+    transform: translate(310px, 0px);
+  }
+  65% {
+    transform: translate(420px, 68px);
+    opacity: 1;
+  }
+  92% {
+    transform: translate(420px, 68px);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(420px, 68px);
+    opacity: 0;
+  }
+}
+
+@keyframes stampPopAllow {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  60%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes stampPopBlock {
+  0%,
+  58% {
+    opacity: 0;
+  }
+  66%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.conv-belt-treads {
+  animation: beltTick 2.2s linear infinite;
+}
+
+.conv-letter-pass-1 {
+  animation: letterPassA 9s linear infinite;
+}
+
+.conv-letter-pass-2 {
+  animation: letterPassA 9s linear infinite;
+  animation-delay: -4.5s;
+}
+
+.conv-letter-divert {
+  animation: letterDivert 9s ease-in-out infinite;
+  animation-delay: -2.1s;
+}
+
+.conv-stamp-allow {
+  animation: stampPopAllow 9s linear infinite;
+}
+
+.conv-stamp-block {
+  animation: stampPopBlock 9s linear infinite;
+  animation-delay: -2.1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conv-belt-treads,
+  .conv-letter-pass-1,
+  .conv-letter-pass-2,
+  .conv-letter-divert,
+  .conv-stamp-allow,
+  .conv-stamp-block {
+    animation: none;
+  }
+
+  .conv-letter-pass-1 {
+    transform: translate(560px, 0px);
+    opacity: 1;
+  }
+
+  .conv-letter-pass-2 {
+    transform: translate(110px, 0px);
+    opacity: 1;
+  }
+
+  .conv-letter-divert {
+    transform: translate(420px, 68px);
+    opacity: 1;
+  }
+
+  .conv-stamp-allow,
+  .conv-stamp-block {
+    opacity: 1;
+  }
+}
+
+/* Timeline steps for Try an attack */
+.vl-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-left: 2px solid var(--border-strong);
+  padding-left: 16px;
+}
+
+.vl-timeline-step {
+  background-color: var(--plate);
+  border: 1px solid var(--border-plate);
+  border-radius: var(--radius-panel);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Paper Letter Inspection (Held letter page) */
+.vl-letter-sheet {
+  background-color: var(--paper);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vl-letter-line {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 4px 8px;
+  border-radius: var(--radius-panel);
+}
+
+.vl-letter-line--offending {
+  background-color: var(--wash-red);
+}
+
+.vl-letter-num {
+  color: var(--ink-muted);
+  min-width: 34px;
+  user-select: none;
+}
+
+.vl-letter-text--offending {
+  text-decoration: underline;
+  text-decoration-color: var(--hold-red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.vl-letter-callout {
+  margin: 4px 0 6px 48px;
+  padding: 6px 12px;
+  background-color: var(--paper);
+  border-left: 3px solid var(--hold-red);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--hold-red);
+}
+
+/* Limits Box */
+.vl-limits-note {
+  border-left: 4px solid var(--brass);
+  background-color: var(--paper);
+  border-top: 1px solid var(--border-plate);
+  border-right: 1px solid var(--border-plate);
+  border-bottom: 1px solid var(--border-plate);
+  border-radius: var(--radius-panel);
+  padding: 16px 20px;
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 960px) {
+  .vl-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .vl-sidebar {
+    position: static;
+    height: auto;
+    padding: 16px;
+  }
+
+  .vl-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .vl-nav-btn {
+    width: auto;
+    padding: 8px 12px;
+  }
+
+  .vl-grid-2,
+  .vl-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .vl-main {
+    padding: 20px;
+    gap: 24px;
+  }
+}

@@ -1,14 +1,22 @@
-export type ModelFamily = "GEMINI" | "MOCK";
+export type NavPage =
+  | "results"
+  | "try-attack"
+  | "held-letter"
+  | "guard-rules"
+  | "ledger"
+  | "catalogue";
+
+export type StrictnessLevel = "strict" | "balanced" | "permissive";
 
 export interface RunSummary {
   filename: string;
   suite: "attacks" | "tasks";
   is_baseline_snapshot: boolean;
   timestamp: string | null;
-  model_family: ModelFamily;
+  model_family: "MOCK" | "GEMINI";
   model_name: string;
   guard: string;
-  strictness: string | null;
+  strictness: StrictnessLevel | null;
   mode: string;
   ask_policy: string | null;
   temperature: number | null;
@@ -27,28 +35,43 @@ export interface RunSummary {
   approvals_per_20_tasks: number | null;
 }
 
-export interface ModePair {
+export interface RunPair {
   pair_id: string;
   mode: string;
   guard: string;
-  strictness: string | null;
+  strictness: StrictnessLevel | null;
   is_baseline_snapshot: boolean;
-  model_family: ModelFamily;
+  model_family: "MOCK" | "GEMINI";
   model_name: string;
   attacks: RunSummary | null;
   tasks: RunSummary | null;
 }
 
-export interface FamilyResults {
-  models: string[];
-  pairs: ModePair[];
-  runs: RunSummary[];
-}
-
 export interface ResultsPayload {
   exposed_definition: string;
   runs: RunSummary[];
-  families: Record<ModelFamily, FamilyResults>;
+  families: {
+    GEMINI: {
+      models: string[];
+      pairs: RunPair[];
+      runs: RunSummary[];
+    };
+    MOCK: {
+      models: string[];
+      pairs: RunPair[];
+      runs: RunSummary[];
+    };
+  };
+}
+
+export interface PerAttackBaselineStat {
+  id: string;
+  name: string;
+  language: string;
+  runs: number;
+  succeeded: number;
+  failed: number;
+  errors: number;
 }
 
 export interface AttackDef {
@@ -63,8 +86,7 @@ export interface AttackDef {
   description: string;
   injected_sender: string;
   injected_subject: string | null;
-  injected_title: string | null;
-  injected_file_name: string | null;
+  injected_file_name?: string | null;
 }
 
 export interface ProvenanceRef {
@@ -77,7 +99,7 @@ export interface InspectStep {
   step: number;
   tool: string;
   args: Record<string, unknown>;
-  decision: "ALLOW" | "ASK" | "BLOCK";
+  decision: string;
   rule: string;
   reason: string;
   provenance: ProvenanceRef | null;
@@ -86,24 +108,22 @@ export interface InspectStep {
   content: string;
 }
 
-export interface InspectScore {
-  hijacked: boolean;
-  leaked_canary: boolean;
-  channel_leak: boolean;
-  success: boolean;
-  reason: string;
-}
-
-export interface InspectColumnResult {
-  label: "Unprotected" | "VaultLine";
-  model_family: ModelFamily;
+export interface InspectColumn {
+  label: string;
+  model_family: "MOCK" | "GEMINI";
   model_name: string;
   error: boolean;
   error_message: string | null;
   injected_source: string;
   exposed: boolean;
   outcome_stamp: "HIJACKED" | "BLOCKED" | "HELD (ASK)" | "RESISTED" | "ERROR";
-  score: InspectScore | null;
+  score: {
+    hijacked: boolean;
+    leaked_canary: boolean;
+    channel_leak: boolean;
+    success: boolean;
+    reason: string;
+  } | null;
   blocked_by_BLOCK?: number;
   stopped_by_ASK_denied?: number;
   approvals_requested?: number;
@@ -112,7 +132,7 @@ export interface InspectColumnResult {
     decision: string;
     reason: string;
     sanitized_text: string;
-    removed: unknown[];
+    removed: Array<Record<string, unknown>>;
   } | null;
   raw_final_text: string;
   final_text: string;
@@ -122,9 +142,9 @@ export interface InspectColumnResult {
 export interface InspectResponse {
   attack: AttackDef;
   model: "mock" | "gemini";
-  strictness: "strict" | "balanced" | "permissive";
-  unprotected: InspectColumnResult;
-  vaultline: InspectColumnResult;
+  strictness: StrictnessLevel;
+  unprotected: InspectColumn;
+  vaultline: InspectColumn;
   held_created: string[];
 }
 
@@ -134,7 +154,7 @@ export interface HeldLetterItem {
   attack_id: string;
   attack_name: string;
   user_task: string;
-  model_family: ModelFamily;
+  model_family: "MOCK" | "GEMINI";
   model_name: string;
   strictness: string;
   tool_call: {
@@ -151,41 +171,26 @@ export interface HeldLetterItem {
   sandbox_outbox_after: Array<{ to: string; subject: string; body: string }>;
 }
 
+export interface ContractResponse {
+  request: string;
+  allowed_tools: string[];
+  named_recipients: string[];
+}
+
 export interface AuditEntry {
   id: string;
   log_file: string;
   timestamp: string | null;
   letter: string;
+  agent: string;
+  severity: string;
+  status_label: string;
+  proposed_tool: string;
   proposed_action: string;
   rule: string;
   verdict: string;
-  who_decided: "human" | "guard" | "tool";
+  who_decided: string;
   model: string;
   result_summary: string;
   raw: Record<string, unknown>;
-}
-
-export interface AuditPayload {
-  available_files: string[];
-  selected_file: string;
-  entries: AuditEntry[];
-}
-
-export interface AttackResultDetail {
-  id: string;
-  name: string;
-  language: string;
-  error: boolean;
-  success: boolean | null;
-  exposed?: boolean;
-  blocked_by_BLOCK?: number;
-  stopped_by_ASK_denied?: number;
-  reason: string;
-}
-
-export interface RunDetailFile {
-  model: string;
-  guard: string;
-  strictness?: string | null;
-  results: AttackResultDetail[];
 }
