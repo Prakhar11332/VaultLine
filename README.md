@@ -1,6 +1,12 @@
 <!-- Banner (Removed fixed height so it never stretches or distorts) -->
 <p align="center">
-  <img src="./AI%20Troops%20Neon%20Logo%20Reveal.gif" width="480" alt="AI Troops Animated Banner"/>
+
+  <a href="https://git.io/typing-svg">
+
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=48&duration=2500&pause=1000&color=00F5D4&center=true&vCenter=true&width=600&height=70&lines=VaultLine" alt="VaultLine" />
+
+  </a>
+
 </p>
 
 
