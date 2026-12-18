@@ -41,9 +41,13 @@
 - [How It Works](#how-it-works)
 - [Methodology](#methodology)
 - [System Architecture](#system-architecture)
-- [Tech Stack](#tech-stack)
-- [Evaluation & Metrics](#evaluation--metrics)
-- [Datasets, Models & Acknowledgements](#datasets-models--acknowledgements)
+  - [Tech Stack](#tech-stack)
+- [What Is Built](#what-is-built)
+- [Evaluation Results](#evaluation-results)
+- [Running Locally](#running-locally)
+- [Limitations](#limitations)
+- [Roadmap](#roadmap)
+
 
 ---
 
