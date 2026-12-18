@@ -14,3 +14,11 @@ __pycache__/
 .DS_Store
 logs/
 *.log
+.env
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+logs/
