@@ -5,9 +5,12 @@
 
 
 <!-- Title & Typing Subtitle -->
-<div align="center">
-  <h1>VaultLine</h1>
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=transparent&text=VaultLine&fontSize=64&fontColor=00F5D4&fontAlignY=65" alt="VaultLine" />
+</p>
 
+
+<div align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3000&pause=100000&color=C084FC&center=true&vCenter=true&width=900&height=50&lines=A+runtime+firewall+for+AI+agents.;Blocks+hidden+prompt+injections+and+risky+tool+calls.;Built+for+developers+and+security-focused+teams." alt="Typing SVG" />
 </div>
 
@@ -66,7 +69,7 @@ Employees, founders, and students increasingly grant AI assistants broad permiss
 
 Real-world incidents highlight the severity of this threat:
 - **EchoLeak (June 2025):** Researchers at Aim Security disclosed a critical flaw in Microsoft 365 Copilot (`CVE-2025-32711`, CVSS 9.3) where a normal-looking email slipped past Microsoft's prompt-injection classifier to exfiltrate data (later mitigated server-side).
-- **AgentDojo Benchmark (NeurIPS 2024):** Across **97 realistic tasks and 629 security test cases**, even adding a secondary attack detector only reduced the attack success rate to **8%**—not zero—demonstrating that current standalone prompt defenses are not foolproof.
+- **AgentDojo Benchmark (NeurIPS 2024):** Across **97 realistic tasks and 629 security test cases**, even adding a secondary attack detector only reduced the attack success rate to **8%** not zero demonstrating that current standalone prompt defenses are not foolproof.
 
 **VaultLine** addresses this gap by moving enforcement out of the LLM and into a deterministic, code-level firewall at the tool execution boundary.
 
