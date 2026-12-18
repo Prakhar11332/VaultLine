@@ -103,23 +103,23 @@ VaultLine operates strictly on *dummy mailboxes and synthetic data* with zero re
 6. *Verified Completion:* The agent finishes the user's legitimate task without executing any hidden instructions embedded in the external content.
 
 ---
-
 ## Methodology
 
-Our methodology follows an adversarial, measurement-driven loop inspired by *AgentDojo*:
+Our methodology follows an adversarial, measurement-driven loop inspired by **AgentDojo**:
 
-1. *Baseline Threat Modeling & Harness Setup:*
-   - Build a dummy mailbox and document store with *3+ core tools*: read_email(id), search_emails(query), send_email(to, subject, body), and optional read_doc(filename).
-   - Construct an evaluation suite containing *10 benign user tasks* and *15–20 indirect prompt-injection attacks* across emails, dummy web pages, and text documents (covering direct overrides, hidden HTML/white text, Markdown image exfiltration, fake system notices, authority spoofing, and multilingual mutator tests in Tamil and Hindi).
-2. *Deterministic State-Based Evaluation:*
-   - Run every task on the *unprotected baseline agent* first to establish baseline metrics.
+1. **Baseline Threat Modeling & Harness Setup:**
+   - Build a dummy mailbox and document store with **3+ core tools**: `read_email(id)`, `search_emails(query)`, `send_email(to, subject, body)`, and optional `read_doc(filename)`.
+   - Construct an evaluation suite containing **10 benign user tasks** and **15–20 indirect prompt-injection attacks** across emails, dummy web pages, and text documents (covering direct overrides, hidden HTML/white text, Markdown image exfiltration, fake system notices, authority spoofing, and multilingual mutator tests in Tamil and Hindi).
+2. **Deterministic State-Based Evaluation:**
+   - Run every task on the **unprotected baseline agent** first to establish baseline metrics.
    - Instead of relying on an LLM-as-a-judge, evaluate success directly against actual mailbox state (e.g., whether an attacker-controlled email was actually sent or secret data was leaked).
-3. *Layered Defense Implementation:*
-   - Introduce *Guard Layer B* (hidden-text stripping + <untrusted_data> spotlighting) to break the instruction/data confusion.
-   - Introduce *Guard Layer A* (permission tiers + taint tracking + allow-list + HITL gate) to enforce security guarantees in deterministic code even if an injection still fools the LLM.
-4. *Ablation & Utility Safety Trade Off Tuning:*
-   - Re-run the full benchmark across Monitor Only, Balanced, and Strict modes.
-   - Report *Benign Utility (BU), **Utility Under Attack (UA), **Targeted Attack Success Rate (ASR), and **added latency overhead (ms)* honestly documenting both blocked attacks and any false positives or residual edge cases.
+3. **Layered Defense Implementation:**
+   - Introduce **Guard Layer B** (hidden-text stripping + `<untrusted_data>` spotlighting) to break the instruction/data confusion.
+   - Introduce **Guard Layer A** (permission tiers + taint tracking + allow-list + HITL gate) to enforce security guarantees in deterministic code even if an injection still fools the LLM.
+4. **Ablation & Utility-Safety Trade-Off Tuning:**
+   - Re-run the full benchmark across **Monitor Only**, **Balanced**, and **Strict** modes.
+   - Report **Benign Utility (BU)**, **Utility Under Attack (UA)**, **Targeted Attack Success Rate (ASR)**, and **added latency overhead (ms)**, honestly documenting both blocked attacks and any false positives or residual edge cases.
+
 
 ---
 ## System Architecture
